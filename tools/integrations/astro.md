@@ -73,7 +73,7 @@ Search keyword rankings across tracked apps, with optional historical data and s
 - `period` — `week` / `month` / `year` / `all` (overrides `daysBack`)
 - `daysBack` — days of history when `period` isn't set (default 30)
 
-**Use in skills:** `keyword-research`, `apple-search-ads`, `competitor-tracking`, `app-clips`, `android-aso`, `ua-campaign`, `in-app-events`, `seasonal-oso`, `localization`
+**Use in skills:** `keyword-research`, `apple-search-ads`, `competitor-tracking`, `app-clips`, `android-aso`, `ua-campaign`, `in-app-events`, `seasonal-aso`, `localization`
 
 ### Get Keyword Suggestions
 
