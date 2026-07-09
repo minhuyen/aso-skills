@@ -29,7 +29,7 @@ Web, desktop, and mobile app platforms are also available, powered by AI chats a
 
 Most ASO knowledge lives in blog posts, courses, and expensive consultants. We packaged it into skills that any AI agent can use — so you get expert-level ASO guidance directly in your IDE.
 
-Each skill contains battle-tested frameworks, scoring rubrics, and output templates. The agent reads the skill, pulls real data from the App Store (via Appeeky), and gives you actionable recommendations — not generic advice.
+Each skill contains battle-tested frameworks, scoring rubrics, and output templates. The agent reads the skill, pulls real data from the App Store (via Appeeky and Astro), and gives you actionable recommendations — not generic advice.
 
 ## Quick Start
 
@@ -156,7 +156,7 @@ You: "Run an ASO audit for Headspace"
 
 Agent:
   1. Reads aso-audit/SKILL.md (framework, scoring rubric, output template)
-  2. Calls Appeeky API → fetches metadata, keywords, ratings, competitors
+  2. Calls Appeeky → fetches metadata and competitors; calls Astro → fetches tracked keyword rankings
   3. Scores each factor (title: 8/10, subtitle: 6/10, keywords: 4/10...)
   4. Returns: ASO Score Card + Quick Wins + High-Impact Changes + Strategic Recs
 ```
@@ -189,9 +189,13 @@ git submodule add https://github.com/eronred/aso-skills.git .agents/aso-skills
 
 Works with any tool that supports the [Agent Skills](https://agentskills.io) standard (`.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`).
 
-## Appeeky Integration
+## Data Integrations
 
-Skills work standalone with general ASO knowledge. Connect [Appeeky](https://docs.appeeky.com/mcp) for real-time App Store data:
+Skills work standalone with general ASO knowledge. Connect Appeeky and/or Astro for real-time App Store data — Appeeky covers app metadata, reviews, download/revenue estimates, screenshots, and market data; Astro covers keyword rank tracking.
+
+### Appeeky
+
+Connect [Appeeky](https://docs.appeeky.com/mcp):
 
 ```json
 {
@@ -204,9 +208,9 @@ Skills work standalone with general ASO knowledge. Connect [Appeeky](https://doc
 }
 ```
 
-With Appeeky connected, skills can pull live keyword rankings, competitor metadata, download estimates, trending keywords, and featured apps.
+With Appeeky connected, skills can pull app metadata, reviews, download/revenue estimates, competitor intelligence, and market data (movers, featured, new releases).
 
-### Appeeky Connect — First-Party ASC Data
+#### Appeeky Connect — First-Party ASC Data
 
 The `asc-metrics` skill uses **Appeeky Connect**, a new integration that syncs your exact App Store Connect data (downloads, revenue, subscriptions, trials, IAP, and country breakdowns) into Appeeky nightly.
 
@@ -219,6 +223,14 @@ Connect once at [appeeky.com → Settings → Integrations](https://appeeky.com)
 ```
 
 Requires Indie plan( coffee price: $8/month) or higher. See [tools/integrations/appeeky-connect.md](tools/integrations/appeeky-connect.md) for the full API reference.
+
+### Astro
+
+Connect your Astro MCP server per your provider's setup instructions. Astro is a tracking-based keyword tool — apps and keywords must be added to tracking (`add_app`, `add_keywords`) before skills can query rankings, suggestions, or competitor keyword ideas for them. Skills check what's tracked first and confirm with you before adding anything new.
+
+With Astro connected, skills can pull live keyword rankings, rank history/trends, keyword suggestions, and competitor keyword extraction.
+
+See [tools/integrations/astro.md](tools/integrations/astro.md) for the full tool reference.
 
 See [tools/REGISTRY.md](tools/REGISTRY.md) for the full capability matrix.
 
