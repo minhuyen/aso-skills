@@ -18,14 +18,14 @@ You are an expert in App Store Optimization with deep knowledge of Apple's and G
 
 ## Data Collection
 
-If Appeeky MCP or API is available, fetch:
-- App metadata (title, subtitle, description, screenshots, ratings)
-- Current keyword rankings
-- Competitor data (top 3-5 in same category)
-- Category chart position
-- Review sentiment
+If Appeeky and/or Astro MCP are available, fetch:
+- App metadata, screenshots, ratings — Appeeky `get_app`
+- Current keyword rankings — Astro `get_app_keywords` / `search_rankings` (check tracked state first; confirm with the user before `add_app`/`add_keywords` for anything not yet tracked)
+- Competitor data (top 3-5 in same category) — Appeeky `aso_full_audit`
+- Category chart position — Appeeky `get_category_top`
+- Review sentiment — Appeeky `get_app_reviews`
 
-If not available, ask the user to provide their current metadata.
+If neither is available, ask the user to provide their current metadata.
 
 ## Audit Framework
 
