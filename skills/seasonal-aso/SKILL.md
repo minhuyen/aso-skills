@@ -39,12 +39,14 @@ You help the user identify and act on seasonal keyword opportunities and listing
 
 ### Step 2 — Research Seasonal Keywords
 
-Use Appeeky to find volume on seasonal terms:
+Use Astro to find volume on seasonal terms, and Appeeky for what's broadly trending:
 
-```bash
-GET /v1/keywords/metrics?keywords=christmas+planner,holiday+tracker
-GET /v1/keywords/suggestions?term=christmas&country=us
-GET /v1/keywords/trending?country=us&days=7
+```
+Astro:   get_keyword_suggestions(appId, store)   — seasonal term ideas
+Astro:   search_rankings(keyword, store, appId)  — volume/difficulty per candidate
+                                                    (confirm with the user, then add_keywords
+                                                    before tracking a new seasonal term)
+Appeeky: GET /v1/keywords/trending?country=us&days=7  — is this term trending store-wide right now?
 ```
 
 **Filter by:**
