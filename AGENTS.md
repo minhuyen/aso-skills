@@ -7,7 +7,7 @@ This repo contains ASO & App Marketing skills following the [Agent Skills](https
 ```
 skills/<name>/SKILL.md     — Skill instructions (required, <500 lines)
 skills/<name>/references/  — Detailed docs loaded on demand (optional)
-tools/integrations/        — API integration guides (Appeeky, Firebase, etc.)
+tools/integrations/        — API integration guides (Appeeky, Astro, Firebase, etc.)
 tools/REGISTRY.md          — Capability matrix: which skill uses which tool
 ```
 

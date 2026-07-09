@@ -25,10 +25,10 @@ You set up and run ongoing competitor surveillance — catching metadata changes
 3. Ask: **How often do you want to review?** (weekly recommended)
 4. Ask: **What are you most concerned about?** (keywords, ratings, creative, pricing)
 
-Use Appeeky to identify competitors if unknown:
-```bash
-GET /v1/keywords/ranks?keyword=meditation&country=us&limit=10
-GET /v1/apps/:id/intelligence  # check competitors array
+Use Astro and Appeeky to identify competitors if unknown:
+```
+Astro:   search_app_store(keyword, store, limit=10)   — see who ranks for a core keyword
+Appeeky: GET /v1/apps/:id/intelligence                  — check competitors array
 ```
 
 ## What to Track
@@ -48,9 +48,10 @@ Watch for:
 
 ### Keyword Ranking Changes
 
-```bash
-GET /v1/apps/:id/keywords  # their ranking keywords
-GET /v1/keywords/ranks?keyword=[shared keyword]  # who's ranking where
+Use Astro (check tracked state first; confirm with the user before adding a new competitor to tracking):
+```
+get_app_keywords(appId, store)      — their tracked ranking keywords
+search_rankings(keyword, store)     — who's ranking where for a shared keyword
 ```
 
 Watch for:
@@ -135,7 +136,7 @@ Run a full `competitor-analysis` when:
 
 ### Manual (recommended for small teams)
 
-Set a calendar reminder. Run the Appeeky API calls above. Fill the template.
+Set a calendar reminder. Run the Appeeky and Astro calls above. Fill the template.
 
 ### Semi-automated
 
@@ -155,7 +156,7 @@ done
 
 Store results weekly and diff with the previous week's output.
 
-### Appeeky MCP (in Claude/Cursor)
+### MCP (in Claude/Cursor)
 
 Ask your agent each Monday:
 ```
@@ -163,7 +164,7 @@ Ask your agent each Monday:
 compare their metadata and top keywords to last week."
 ```
 
-The agent will use `get_app`, `get_app_keywords`, `get_app_reviews` to produce the report.
+The agent will use Appeeky's `get_app` and `get_app_reviews` for metadata and reviews, and Astro's `get_app_keywords` (tracked keywords) to produce the report — confirming before tracking any competitor not already tracked.
 
 ## Competitive Response Playbook
 

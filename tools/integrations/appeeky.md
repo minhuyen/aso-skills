@@ -110,6 +110,8 @@ GET /v1/apps/:id/keywords?country=us
 
 **Use in skills:** `aso-audit`, `keyword-research`, `competitor-analysis`
 
+> **Note:** Keyword tracking has moved to Astro — see [astro.md](astro.md).
+
 ### Keyword Rank Trends
 
 Historical rank data for a specific keyword over time.
@@ -121,6 +123,8 @@ GET /v1/apps/:id/keywords/trends?keyword=meditation&country=us&days=30
 **MCP:** `get_keyword_trends(app_id, keyword, country, days)`
 
 **Use in skills:** `keyword-research`, `aso-audit`
+
+> **Note:** Rank history is now available via Astro's `search_rankings` (with `includeHistory: true`) — see [astro.md](astro.md).
 
 ### Country Rankings
 

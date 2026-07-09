@@ -86,12 +86,13 @@ Google Play indexes descriptions per language. Each locale is a fresh keyword op
 
 ## Keyword Research for Play Store
 
-Use Appeeky keyword tools, then adapt for Play:
+Use Astro to research keywords, then adapt for Play:
 
-```bash
-GET /v1/keywords/metrics?keywords=meditation,mindfulness,sleep sounds&country=us
-GET /v1/keywords/suggestions?term=meditation&country=us
-```
+1. Check tracked state — `list_apps()` / `get_app_keywords(appId, store)`
+2. If needed, confirm with the user and `add_app(appStoreId)`
+3. `get_keyword_suggestions(appId, store)` — seed keyword ideas
+4. `add_keywords(keywords, store, appId)` — after user confirms which to track
+5. `search_rankings(keyword, store, appId)` — check volume/difficulty/current rank per candidate
 
 **Play-specific considerations:**
 - Long-tail phrases work well (full description is indexed)
