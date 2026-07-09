@@ -4,7 +4,7 @@ Tools and integrations that ASO skills can use for real-time App Store data.
 
 ## Astro — Keyword Tracking
 
-[Astro] provides keyword rank tracking via an MCP server. Apps and keywords must be added to tracking before they can be queried — see [astro.md](integrations/astro.md) for the tracked-state workflow.
+Astro provides keyword rank tracking via an MCP server. Apps and keywords must be added to tracking before they can be queried — see [astro.md](integrations/astro.md) for the tracked-state workflow.
 
 ### Capability Matrix
 

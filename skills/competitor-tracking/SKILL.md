@@ -136,7 +136,7 @@ Run a full `competitor-analysis` when:
 
 ### Manual (recommended for small teams)
 
-Set a calendar reminder. Run the Appeeky API calls above. Fill the template.
+Set a calendar reminder. Run the Appeeky and Astro calls above. Fill the template.
 
 ### Semi-automated
 

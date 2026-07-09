@@ -42,6 +42,7 @@ You help the user identify and act on seasonal keyword opportunities and listing
 Use Astro to find volume on seasonal terms, and Appeeky for what's broadly trending:
 
 ```
+Astro:   list_apps() / get_app_keywords(appId, store)  — check what's already tracked
 Astro:   get_keyword_suggestions(appId, store)   — seasonal term ideas
 Astro:   search_rankings(keyword, store, appId)  — volume/difficulty per candidate
                                                     (confirm with the user, then add_keywords

@@ -149,8 +149,8 @@ Step 5: aso_validate_metadata
   → Verify the new metadata before submitting
 
 Step 6: Track keywords and monitor
-  → Use track_keyword for important terms
-  → Check get_keyword_trends weekly
+  → Use Astro's add_keywords (confirm with the user first) for important terms
+  → Check Astro's search_rankings (with includeHistory: true) weekly
 ```
 
 ## Example: Full ASO Session with Claude

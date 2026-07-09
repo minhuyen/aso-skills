@@ -80,8 +80,9 @@ Account
 - Long-tail terms: "meditation app for anxiety", "daily habit tracker free"
 
 Use Astro to validate volume and difficulty:
-1. `get_keyword_suggestions(appId, store)` — seed keyword ideas
-2. `search_rankings(keyword, store, appId)` — volume/difficulty/current rank per candidate
+1. Check what's tracked — `list_apps()` / `get_app_keywords(appId, store)`
+2. `get_keyword_suggestions(appId, store)` — seed keyword ideas
+3. `search_rankings(keyword, store, appId)` — volume/difficulty/current rank per candidate
 
 (Add unrated candidates to tracking first — confirm with the user, then `add_keywords(keywords, store, appId)` — before calling `search_rankings` on them.)
 
